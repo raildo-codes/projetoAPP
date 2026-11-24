@@ -1,51 +1,63 @@
 // CODIGO TELA PAINEL DO CLIENTE
-import React, { useState, useEffect } from 'react';
-import {View, Text, TouchableOpacity, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
+import React, { useState, useCallback } from 'react';
+import {View,Text,TouchableOpacity,StyleSheet} from 'react-native';
+import { useRouter, useFocusEffect } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { API_URL } from '@/constants/config-API';
 
-
 export default function ClienteHomeScreen() {
   const router = useRouter();
+
   const [mensagemFila, setMensagemFila] = useState('CONSULTANDO FILA...');
 
-  // useEffect Consulta a fila toda vez que a tela é aberta
-  useEffect(() => {
-    consultarFila();
-  }, []);
+  // Atualiza a fila sempre que o painel do cliente volta a ficar visível.
+  useFocusEffect(
+    useCallback(() => {
+      consultarFila();
+    }, [])
+  );
 
-  const consultarFila = async () => {
-    try {
-      const dadosArmazenados = await AsyncStorage.getItem('@agendamento_cliente');
-      
-      const resposta = await fetch(`${API_URL}/fila`);
-      const fila = await resposta.json();
+const consultarFila = async () => {
+  try {
+    // Busca o agendamento salvo no celular.
+    const dadosArmazenados = await AsyncStorage.getItem('@agendamento_cliente');
 
-      if (!dadosArmazenados) {
-        setMensagemFila(`${fila.length} PESSOAS AGUARDANDO`);
-        return;
-      }
+    // Consulta a quantidade atual diretamente no servidor.
+    const resposta = await fetch(`${API_URL}/fila?atualizacao=${Date.now()}`);
 
-      const clienteAtual = JSON.parse(dadosArmazenados);
-      const posicaoIndex = fila.findIndex((item: { id: number }) => item.id === clienteAtual.id);
-
-      if (posicaoIndex === -1) {
-        setMensagemFila('SEM AGENDAMENTO NA FILA');
-
-      } else if (posicaoIndex === 0) {
-        setMensagemFila('VOCÊ É O PRÓXIMO DA FILA!');
-        
-      } else {
-        setMensagemFila(`${posicaoIndex} PESSOAS NA SUA FRENTE!`);
-       
-      }
-    } catch (error) {
-      setMensagemFila('FILA INDISPONÍVEL');
-      
+    if (!resposta.ok) {
+      throw new Error('Falha ao consultar a fila.');
     }
-  };
-// ==================================================================================================================================
+
+    const fila = await resposta.json();
+
+    // Se não existe agendamento salvo, mostra o total aguardando.
+    if (!dadosArmazenados) {
+      setMensagemFila(`${fila.length} PESSOAS AGUARDANDO`);
+      return;
+    }
+
+    const clienteAtual = JSON.parse(dadosArmazenados);
+
+    // Verifica se o agendamento do cliente ainda está na fila.
+    const posicaoIndex = fila.findIndex(
+      (item: { id: number }) => item.id === clienteAtual.id
+    );
+
+    if (posicaoIndex === -1) {
+      setMensagemFila(`${fila.length} PESSOAS AGUARDANDO`);
+
+    } else {
+      // A contagem inclui o próprio cliente.
+      setMensagemFila(`${fila.length} PESSOAS NA FILA`);
+    }
+
+  } catch (error) {
+    console.error('Erro ao consultar fila:', error);
+    setMensagemFila('FILA INDISPONÍVEL');
+  }
+};
+
   return (
     <View style={styles.container}>
 
@@ -58,22 +70,25 @@ export default function ClienteHomeScreen() {
       <View style={styles.avisosContainer}>
 
         <View style={styles.cardAviso}>
-          <Text style={styles.avisoTexto}>{mensagemFila}</Text>
+          <Text style={styles.avisoTexto}>
+            {mensagemFila}
+          </Text>
         </View>
 
       </View>
 
-      {/* BOTOES DE ACAO */}
+      {/* BOTÕES DE AÇÃO */}
       <View style={styles.acoesContainer}>
-        <TouchableOpacity 
-          style={styles.botaoPrincipal} 
+
+        <TouchableOpacity
+          style={styles.botaoPrincipal}
           onPress={() => router.push('/cliente/agendar')}
         >
           <Text style={styles.textoBotao}>AGENDAR</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity 
-          style={styles.botaoPrincipal} 
+        <TouchableOpacity
+          style={styles.botaoPrincipal}
           onPress={() => router.push('/cliente/servicos')}
         >
           <Text style={styles.textoBotao}>SERVIÇOS</Text>
@@ -87,25 +102,27 @@ export default function ClienteHomeScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity
-                      style={styles.btnSair}
-                      onPress={() => router.replace('/')}
-                    >
-                      <Text style={styles.btnSairTexto}>SAIR</Text>
-                    </TouchableOpacity>
+          style={styles.btnSair}
+          onPress={() => router.replace('/')}
+        >
+          <Text style={styles.btnSairTexto}>SAIR</Text>
+        </TouchableOpacity>
+
       </View>
     </View>
   );
 }
 
-// ============================================================================================================================================
+// =====================================================================================================================================
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
-    
     paddingHorizontal: 24,
     justifyContent: 'space-between',
     paddingVertical: 32,
   },
+
   header: {
     alignItems: 'center',
     marginTop: 20,
@@ -113,34 +130,40 @@ const styles = StyleSheet.create({
     borderBottomColor: '#2D2D2D',
     paddingBottom: 16,
   },
+
   titulo: {
     fontSize: 16,
     color: '#E0E0E0',
     marginTop: 6,
     fontWeight: '600',
   },
+
   avisosContainer: {
     gap: 16,
     marginVertical: 20,
   },
+
   cardAviso: {
     backgroundColor: '#1E1E1E',
     borderRadius: 8,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#D4AF37',//borda laranja em volta do 'tantas pessoas na sua frente'
+    borderColor: '#D4AF37',
     alignItems: 'center',
   },
+
   avisoTexto: {
     fontSize: 16,
     fontWeight: 'bold',
     color: '#FFFFFF',
     textAlign: 'center',
   },
+
   acoesContainer: {
     gap: 14,
     marginBottom: 20,
   },
+
   botaoPrincipal: {
     backgroundColor: '#2A2A2A',
     paddingVertical: 16,
@@ -149,24 +172,24 @@ const styles = StyleSheet.create({
     borderColor: '#444444',
     alignItems: 'center',
   },
+
   textoBotao: {
     fontSize: 15,
     fontWeight: 'bold',
     color: '#FFFFFF',
     letterSpacing: 1,
   },
+
   btnSair: {
-    backgroundColor: '#4A1515',
     paddingVertical: 13,
-    borderRadius: 6,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#7A2020',
   },
+
   btnSairTexto: {
     color: '#FF6B6B',
     fontSize: 14,
     fontWeight: 'bold',
     letterSpacing: 1,
   },
+
 });

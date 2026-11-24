@@ -1,3 +1,17 @@
+git init # Inicializa um repositório
+git add . # Adiciona todos os arquivos
+git commit -m "ex projetoAPP" # Salva o primeiro commit com uma mensagem
+git branch -M principal # Renomeia o ramo principal para 'principal'
+git remote add origin https://github.com/raildo-codes/projetoAPP.git # Conecta ao GitHub
+git push -u origin principal # Envia o código pela primeira vez para o GitHub
+#COMANDOS MAIS USADOS NO DIA A DIA
+git status # Verifica quais arquivos foram alterados
+git add . # Prepara as novas alterações para salvar
+git commit -m "Descreve aqui o que alteraste" # Salva as alterações localmente com mensagem
+git push # Envia as atualizações para o GitHub
+git clone https://github.com/raildo-codes/projetoAPP.git # Baixa uma cópia completa do projeto que está no GitHub
+
+
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
 # dependencies

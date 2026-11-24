@@ -1,22 +1,21 @@
-// CODIGO PRIMEIRA TELA DO APP ONDE ECOLHE COMO DESEJA ACESSAR 
+// CODIGO PRIMEIRA TELA DO APP ONDE ECOLHE COMO DESEJA ACESSAR
 import React from 'react';
-import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';// StyleSheet: para criar e otimizar estilos(css reAct), Text: mostrar texto na tela, View: contenie, TouchableOpacity: torna elementos clicavél com efeitos
-import { useRouter } from 'expo-router';//chama a tela do cliente, trazendo a função de navegação
-
+import { StyleSheet, Text, View, TouchableOpacity, Image } from 'react-native';
+import { useRouter } from 'expo-router';
 
 export default function IndexScreen() {
-  const router = useRouter();//chama a tela do cliente, trazendo a função de navegação
- 
+  const router = useRouter();
+
   return (
     <View style={styles.container}>
 
       <View style={styles.header}>
-        <Text style = {styles.headerTitle}>SISTEMA DE AGENDAMENTO</Text>
+        <Text style={styles.headerTitle}>SISTEMA DE AGENDAMENTO</Text>
       </View>
-      
-      {/* IMAGEM*/}
+
+      {/* IMAGEM */}
       <View style={styles.containerImagem}>
-        <Image 
+        <Image
           source={require('@/assets/images/logo-barbearia.png')}
           style={styles.imagemCircular}
           resizeMode="cover"
@@ -24,18 +23,18 @@ export default function IndexScreen() {
       </View>
 
       <View style={styles.content}>
-        <TouchableOpacity 
-        style={styles.botao} 
-        onPress={() => router.push('/cliente')}
-       >
-        <Text style={styles.textoBotao}>FAÇA SEU AGENDAMENTO</Text>
-       </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.botao}
+          onPress={() => router.push('/cliente')}
+        >
+          <Text style={styles.textoBotao}>FAÇA SEU AGENDAMENTO</Text>
+        </TouchableOpacity>
 
         <View style={styles.containerAdminLink}>
           <Text style={styles.textoAdminInfo}>Entrar Como Administrador?</Text>
-          
-          <TouchableOpacity 
-            style={styles.botaoAdminCompacto} 
+
+          <TouchableOpacity
+            style={styles.botaoAdminCompacto}
             onPress={() => router.push('/admin')}
           >
             <Text style={styles.textoBotaoAdminCompacto}>ACESSAR</Text>
@@ -47,44 +46,46 @@ export default function IndexScreen() {
   );
 }
 
-// ============================================================================================================================================
+// ============================================================================
+
 const styles = StyleSheet.create({
 
   containerImagem: {
-    alignItems: 'center',    // Centraliza a imagem horizontalmente
-    justifyContent: 'center', // Centraliza verticalmente se necessário
-    marginVertical: 40,       // Espaço em cima e embaixo da imagem
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 40,
   },
+
   imagemCircular: {
-    width: 210,          // Largura da imagem
-    height: 210,         // Altura (deve ser igual à largura para formar um quadrado perfeito)
-    borderRadius: 105,    // Metade da largura/altura para transformar o quadrado num círculo perfeito
-    borderWidth: 2,      // Borda opcional em volta
-    borderColor: '#D4AF37', // Cor dourada combinando com a identidade da barbearia
+    width: 210,
+    height: 210,
+    borderRadius: 105,
+    borderWidth: 2,
+    borderColor: '#D4AF37',
   },
+
   container: {
     flex: 1,
-    
     paddingHorizontal: 20,
     paddingVertical: 16,
   },
 
   header: {
-    alignItems: 'center',            // Centraliza o texto horizontalmente
-    paddingBottom: 16,               // Espaço abaixo do texto
-    borderBottomColor: '#2D2D2D',  // Cor sutil da linha (igual à outra tela)
-    marginBottom: 20,                // Distância para os elementos abaixo
-    marginTop: 150,                   //PARA DESCER O TÍTULO
+    alignItems: 'center',
+    paddingBottom: 16,
+    borderBottomColor: '#2D2D2D',
+    marginBottom: 20,
+    marginTop: 150,
   },
 
   headerTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#D4AF37',                // Cor dourada padrão
-    letterSpacing: 1.5,              // Espaçamento elegante entre as letras
+    color: '#D4AF37',
+    letterSpacing: 1.5,
   },
 
-    content: {
+  content: {
     flex: 1,
     justifyContent: 'flex-start',
     gap: 16,
@@ -99,53 +100,44 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 16,
   },
+
   textoBotao: {
     color: '#121212',
     fontSize: 15,
     fontWeight: 'bold',
     letterSpacing: 1,
   },
-  
-// ----------------------------------------------------------------------------------------------------------------------------------
-// Caixa horizontal que organiza o texto e o botão do administrador lado a lado com fundo escuro e borda fina
+
   containerAdminLink: {
-    flexDirection: 'row',       // Posiciona os itens na horizontal (lado a lado)
-    alignItems: 'center',       // Centraliza verticalmente os itens
-    justifyContent: 'space-between', // Espaça o texto para a esquerda e o botão para a direita
-      // backgroundColor: '#1E1E1E', // Fundo escuro elegante
-      // borderWidth: 1,             // Espessura da borda
-      // borderColor: '#2D2D2D',     // Cor sutil da borda
-      // borderRadius: 8,            // Arredondamento das pontas
-      // paddingVertical: 12,        // Espaçamento interno superior e inferior
-    paddingHorizontal: 4,      // Espaçamento interno lateral (esquerda e direita)
-    marginTop: 100,              // Distância em relação ao botão de cima
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 4,
+    marginTop: 100,
     width: '100%',
   },
 
-  // Estilização do texto informativo do administrador
   textoAdminInfo: {
-    color: '#A0A0A0',           // Cor cinza suave e discreta
-    fontSize: 15,               // Tamanho compacto da fonte
+    color: '#A0A0A0',
+    fontSize: 15,
     flex: 1,
   },
 
-  // Estilização do botão compacto de acesso
   botaoAdminCompacto: {
-    backgroundColor: 'transparent', // Fundo transparente para destacar a borda
-    borderWidth: 1,                 // Borda fina
-    borderColor: '#D4AF37',         // Cor dourada temática da barbearia
-    paddingVertical: 6,             // Altura interna compacta do botão
-    paddingHorizontal: 10,          // Largura interna confortável para o texto
-    borderRadius: 6,                // Cantos levemente arredondados
-    alignItems: 'center',           // Centraliza o texto dentro do botão
+    backgroundColor: 'transparent',
+    borderWidth: 1,
+    borderColor: '#D4AF37',
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+    borderRadius: 6,
+    alignItems: 'center',
   },
 
-  // Estilização do texto dentro do botão compacto
   textoBotaoAdminCompacto: {
-    color: '#D4AF37',           // Texto na cor dourada
-    fontSize: 11,               // Letra pequena e elegante
-    fontWeight: 'bold',         // Texto em negrito
-    letterSpacing: 0.5,           // Espaçamento sutil entre as letras
+    color: '#D4AF37',
+    fontSize: 11,
+    fontWeight: 'bold',
+    letterSpacing: 0.5,
   },
 
 });
