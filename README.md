@@ -42,14 +42,19 @@ cancelar
 | Tela Inicial | Menu e Fila | Agendamento |
 | :---: | :---: | :---: |
 | ![Tela Inicial](assets/tela_inicial.png) | ![Menu e Fila](assets/menu_e_fila.png) | ![Agendamento](assets/agendamento.png) |
-| Identidade da Barbearia Imperador, botão principal para agendamento e atalho para o acesso administrativo. | Exibe quantas pessoas estão na fila no momento e dá acesso rápido às opções
-do cliente. | Permite informar o nome, escolher o dia da semana, consultar horários e selecionar o barbeiro. |
+| Identidade da Barbearia Imperador, botão principal para agendamento e atalho para o acesso administrativo. | Exibe quantas pessoas estão na fila no momento e dá acesso rápido às opções do cliente. | Permite informar o nome, escolher o dia da semana, consultar horários e selecionar o barbeiro. |
 
 | Alerta de Horário Ocupado | Meu Agendamento |
 | :---: | :---: |
 | ![Alerta de Horário Ocupado](assets/alerta_de_horario_ocupado.png) | ![Meu Agendamento](assets/meu_agendamento.png) |
 | Avisa automaticamente quando o dia, horário e barbeiro escolhidos já estão reservados. | Resume os dados do agendamento ativo (barbeiro, dia, horário e status) com opção de cancelar. |
 
+### Painel Administrativo
+
+| Acesso Administrativo | Painel Administrativo |
+| :---: | :---: |
+| ![Acesso Administrativo](assets/acesso_administrativo.png) | ![Painel Administrativo](assets/painel_administrativo.png) |
+| Autenticação por senha para acessar as funções restritas de gestão. | Total de clientes na fila, dados do próximo atendimento e botão para chamar o próximo cliente. |
 ### ADMINISTRATIVO
 
 | Acesso Administrativo | Painel Administrativo |
