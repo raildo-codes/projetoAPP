@@ -95,8 +95,6 @@ Escaneie o QR Code exibido no terminal utilizando o aplicativo Expo Go no seu ce
 ## Autor
 
 **Raildo Francisco**  
-Graduado em Análise e Desenvolvimento de Sistemas — Estácio  
+Desenvolvedor | Graduado em Análise e Desenvolvimento de Sistemas  
 - **GitHub:** [@raildo-codes](https://github.com/raildo-codes)
-
-
 
