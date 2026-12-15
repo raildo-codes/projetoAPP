@@ -82,13 +82,7 @@ cd server,
 npm install,
 npm start
 
-### 3. PARA RODAR O SERVIDOR
-
-cd server ,
-node index.js
-
-
-### 4. INICIAR O APP MOBILE (celular)
+### 3. INICIAR O APP MOBILE (celular)
 
 Em um novo terminal, a partir da raiz do projeto:
 cd mobile,
