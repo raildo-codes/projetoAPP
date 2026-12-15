@@ -84,7 +84,7 @@ npm start
 
 ### 3. PARA RODAR O SERVIDOR
 
-cd serve,
+cd server,
 node index.js
 
 
