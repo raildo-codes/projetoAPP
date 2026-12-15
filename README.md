@@ -4,7 +4,7 @@ Aplicativo mobile full-stack desenvolvido como **Projeto Extensionista** do curs
 
 ---
 
-## Sobre o Projeto-----------------------------------------------------------------------------------------------------------------------------------------
+## Sobre o Projeto
 
 O sistema substitui controles manuais e reduz interrupções durante os cortes.
 
@@ -15,7 +15,7 @@ O sistema substitui controles manuais e reduz interrupções durante os cortes.
   
   ---
 
-## Funcionalidades-----------------------------------------------------------------------------------------------------------------------------------------
+## Funcionalidades
 
 ### FLUXO DO CLIENTE
 - Indicador de Fila em Tempo Real.
@@ -32,7 +32,7 @@ O sistema substitui controles manuais e reduz interrupções durante os cortes.
 
 ---
 
-## Telas do Aplicativo-------------------------------------------------------------------------------------------------------------------------------------
+## Telas do Aplicativo
 
 ### CLIENTE
 
@@ -55,7 +55,7 @@ O sistema substitui controles manuais e reduz interrupções durante os cortes.
 
 ---
 
-## Tecnologias Utilizadas----------------------------------------------------------------------------------------------------------------------------------
+## Tecnologias Utilizadas
 
 - **Front-end Mobile:** React Native, Expo, Expo Router, TypeScript / JavaScript
 - **Back-end:** Node.js, Express
@@ -64,7 +64,7 @@ O sistema substitui controles manuais e reduz interrupções durante os cortes.
 
 ---
 
-## Como Executar o Projeto Localmente----------------------------------------------------------------------------------------------------------------------
+## Como Executar o Projeto Localmente
 
 ### PRÉ-REQUISITOS
 
