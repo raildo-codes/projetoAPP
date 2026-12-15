@@ -6,7 +6,7 @@ Aplicativo mobile full-stack desenvolvido como **Projeto Extensionista** do curs
 
 ## Sobre o Projeto
 
-O sistema substitui controles manuais e reduz interrupções durante os cortes.
+O sistema substitui controles manuais e reduz interrupçoes durante os cortes.
 
 - **ÁREA DO CLIENTE:** permite acompanhar quantas pessoas estão na fila em tempo real, consultar serviços, agendar  (com validação automática contra horários ocupados)  e gerenciar ou cancelar o agendamento ativo.
   
