@@ -1,6 +1,6 @@
-# SISTEMA DE AGENDAMENTO — BARBEARIA IMPERADOR
+# Sistema de Agendamento — Barbearia Imperador
 
-Aplicativo mobile full-stack desenvolvido como **Projeto Extensionista** do curso de **Análise e Desenvolvimento de Sistemas (Estácio)**, criado para modernizar a gestão de agendamentos, acompanhamento de fila em tempo real e o controle operacional da **Barbearia Imperador**.
+Aplicativo mobile full-stack desenvolvido como **Projeto Extensionista** do curso de **Análise e Desenvolvimento de Sistemas (Estácio)**, criado para modernizar a gestão de agendamentos, o acompanhamento de fila em tempo real e o controle operacional da **Barbearia Imperador**.
 
 ---
 
